@@ -47,10 +47,6 @@ void setup() {
   pinMode(in4, OUTPUT);
   lcd.begin(16, 2);
   analogWrite(V0, 255);
-  /*pinMode(ECR, INPUT);
-  pinMode(ECL, INPUT);
-  pinMode(IRleft, INPUT);
-  pinMode(IRright, INPUT);*/
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
 
@@ -81,54 +77,6 @@ void loop() {
   else {
     stop();
   }
-
-  // ----- LCD update every 200 ms -----
-  /*if (millis() - lastLcdUpdate >= 200) {
-    lastLcdUpdate = millis();
-
-    unsigned long endTime = finished ? finishTime : millis();
-    double seconds = (endTime - startTime) / 1000.0;
-x`
-    lcd.setCursor(0, 0);
-    lcd.print("T:");
-    lcd.print(seconds, 1);
-    lcd.print(stage == 3 ? "s R:" : "s A:");          // R = spin angle, A = ramp angle
-    lcd.print(stage == 3 ? spinAngle : rampAngle, 1);
-    lcd.print("   ");
-
-    lcd.setCursor(0, 1);
-    lcd.print("D:");
-    lcd.print(distance, 1);
-    lcd.print("cm S:");
-    lcd.print(stage);
-    lcd.print("  ");
-  }*/
-}
-
-/*
-// ---------- MPU6050 ----------
-void readRamp() {
-  if (millis() - lastRead < 20) return;
-  lastRead = millis();
-
-  mpu.getEvent(&a, &g, &temp);
-  sumY += a.acceleration.y;
-  sumZ += a.acceleration.z;
-  samples++;
-
-  if (samples >= 10) {
-    rampAngle = SIGN * atan2(sumY / 10.0, sumZ / 10.0) * 180.0 / PI;
-    sumY = 0;
-    sumZ = 0;
-    samples = 0;
-  }
-}
-
-double readGyroZ() {                      // returns degrees per second
-  mpu.getEvent(&a, &g, &temp);
-  return g.gyro.z * RAD_TO_DEG;
-} */
-
 // ---------- Motors ----------
 void moveForward() {
   analogWrite(enA, 0.5 * 255);
@@ -156,15 +104,6 @@ void moveLeft() {
   digitalWrite(in3, HIGH);
   digitalWrite(in4, LOW);
 }
-
-/* void spinInPlace() {                      // wheels turn in opposite directions
-  analogWrite(enA, spinPower * 255);
-  analogWrite(enB, spinPower * 255);
-  digitalWrite(in1, HIGH);                // motor A forward
-  digitalWrite(in2, LOW);
-  digitalWrite(in3, LOW);                 // motor B backward
-  digitalWrite(in4, HIGH);
-} */
 
 void stop() {
   analogWrite(enA, 0);
